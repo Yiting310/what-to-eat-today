@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什麼？</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ 今天吃什麼？</h1>
+        <p class="subtitle">不知道吃什麼？讓命運來決定！😋</p>
+        
+        <div class="result-wrapper">
+            <div class="result-box">
+                <span id="result">準備開動！</span>
+            </div>
+        </div>
+
+        <button id="startBtn" class="main-btn">🎲 幫我決定！</button>
+
+        <div class="divider"></div>
+
+        <div class="input-group">
+            <input type="text" id="foodInput" placeholder="想吃什麼？加進菜單...">
+            <button id="addBtn">➕ 新增</button>
+        </div>
+
+        <div class="list-container">
+            <h3>📜 候選菜單：</h3>
+            <ul id="foodList">
+                </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* --- 全域設定 --- */
+body {
+    /* 使用圓潤的字體 */
+    font-family: 'Nunito', '微軟正黑體', sans-serif;
+    /* 背景改成溫暖的奶油色 */
+    background-color: #FFF3E0;
+    /* 可以加入一點點食物紋理背景圖 (這裡先用純色代替) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #5D4037; /* 字體顏色改成深咖啡色，比較柔和 */
+}
+
+/* --- 主卡片容器 --- */
+.container {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 30px; /* 更圓潤的邊角 */
+    /* 柔和的橘色陰影，看起來像浮起來的盤子 */
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.15);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    border: 3px solid #FFE0B2; /* 加上奶油邊框 */
+}
+
+h1 {
+    color: #FF6B6B; /* 美味的橘紅色 */
+    margin: 0;
+    font-weight: 800;
+    font-size: 2rem;
+}
+
+.subtitle {
+    color: #9E9E9E;
+    margin-top: 5px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+/* --- 結果顯示區 (主菜盤) --- */
+.result-wrapper {
+    background: #FFF8E1; /* 淡黃色底 */
+    padding: 10px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.result-box {
+    font-size: 2.2rem;
+    font-weight: 800;
+    /* 預設顏色為深橘色 */
+    color: #FF8A65;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 15px;
+    border: 2px dashed #FFCC80; /* 虛線邊框看起來像烘焙紙 */
+}
+
+/* 當選中時的特效 class */
+.winner {
+    color: #FF3D00 !important;
+    text-shadow: 2px 2px 0px #FFD180;
+    transform: scale(1.1) rotate(-2deg); /* 稍微歪一點比較俏皮 */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 彈跳效果 */
+}
+
+
+/* --- 大按鈕樣式 (看起來像糖果) --- */
+.main-btn {
+    /* 橘紅色的漸層背景 */
+    background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    /* 按鈕下方的立體陰影 */
+    box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+    width: 100%;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.main-btn:active {
+    transform: translateY(3px); /* 按下去的效果 */
+    box-shadow: 0 3px 5px rgba(255, 107, 107, 0.4);
+}
+
+.divider {
+    height: 2px;
+    background: #FFE0B2; /* 奶油色分隔線 */
+    margin: 30px 0;
+    border-radius: 2px;
+}
+
+/* --- 輸入框區域 --- */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #FFF3E0;
+    padding: 5px;
+    border-radius: 15px;
+}
+
+input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid transparent;
+    background: transparent;
+    font-size: 1rem;
+    outline: none;
+    color: #5D4037;
+    font-family: 'Nunito', sans-serif;
+}
+
+input::placeholder {
+    color: #BCAAA4;
+}
+
+input:focus {
+    border-bottom: 2px solid #FF8A65;
+}
+
+#addBtn {
+    /* 鮮綠色的漸層按鈕 */
+    background: linear-gradient(45deg, #4DB6AC, #81C784);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 10px rgba(77, 182, 172, 0.3);
+}
+
+/* --- 列表樣式 (菜單卡片) --- */
+.list-container h3 {
+    text-align: left;
+    margin-bottom: 15px;
+    color: #8D6E63;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 5px; /* 避免捲軸擋住內容 */
+}
+
+/* 自訂捲軸樣式 (讓它看起來不可怕) */
+ul::-webkit-scrollbar {
+    width: 8px;
+}
+ul::-webkit-scrollbar-thumb {
+    background-color: #FFCC80;
+    border-radius: 10px;
+}
+
+li {
+    background: #ffffff;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* 左邊的裝飾線改成柔和的橘色 */
+    border-left: 5px solid #FFAB91;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-weight: 600;
+}
+
+.delete-btn {
+    color: #FFAB91;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 5px 10px;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #FF3D00;
+}
